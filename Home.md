@@ -4,4 +4,4 @@ Welcome to the PaperChainExplorer Wiki! Here, you'll find detailed documentation
 ## Sections
 - [Neo4j Basics](./Neo4j-Basics)
 - [Cypher Basics](./Cypher-Basics)
-- [Graph-RAG Basics](./Graph-RAG-Basics)
+- [GraphRAG Basics](./GraphRAG-Basics)
