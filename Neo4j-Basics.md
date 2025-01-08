@@ -13,7 +13,7 @@ WHERE a.name = "John" AND w.title = "My Paper"
 RETURN p
 ```
 
-![Graph showing the relationship between Author John and Work My Paper](https://github.com/user-attachments/assets/1e3786ff-6936-4cec-849e-374548878b95)
+![Graph showing the relationship between Author John and Work My Paper](https://github.com/koyonkym/paper-chain-explorer/blob/main/docs/images/neo4j-author-work-graph.png)
 
 In this graph:
 - The **node labeled `Author`** represents "John", and the **node labeled `Work`** represents the paper titled "My Paper". Nodes can have properties, such as `name` for authors or `title` for works.
@@ -21,3 +21,13 @@ In this graph:
 - Additional properties, like the year of publication or DOI, can further enrich the graph and enable more detailed queries.
 
 This example demonstrates how Neo4j captures entities and their relationships in an intutitive, visual, and queryable format.
+
+Below is a larger visualization of a partial graph created by the database setup script included in this project:
+
+![Partial graph created by the setup script](https://github.com/koyonkym/paper-chain-explorer/blob/main/docs/images/neo4j-database-partial-graph.png)
+
+This graph represents a more comprehensive view of the data model, including:
+- **Authors**, **Works**, and other potential entities such as **Institutions**.
+- Multiple relationships, such as `AUTHORED`, `REFERENCED`, and `AFFILIATED_WITH`.
+
+By examining this partial graph, you can see how the database captures complex networks of academic relationships and enables advanced queries for insights like citation chains and co-authorship networks.
