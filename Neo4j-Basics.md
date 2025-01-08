@@ -1,3 +1,4 @@
+**English** | [日本語](#Neo4j-の基本)
 # Neo4j Basics
 Neo4j is a graph database that stores data as nodes, relationships, and properties. It's ideal for use cases involving complex relationships like academic papers and authors.
 
@@ -31,3 +32,42 @@ This graph represents a more comprehensive view of the data model, including:
 - Multiple relationships, such as `AUTHORED`, `REFERENCED`, and `AFFILIATED_WITH`.
 
 By examining this partial graph, you can see how the database captures complex networks of academic relationships and enables advanced queries for insights like citation chains and co-authorship networks.
+
+<br>
+<br>
+<br>
+
+[English](#neo4j-basics) | **日本語**
+# Neo4j の基本
+Neo4j は、ノード、リレーションシップ、プロパティをデータとして保存するグラフデータベースです。学術論文や著者などの複雑な関係を扱うユースケースに最適です。
+
+## 主な概念
+- **ノード (Node)**: エンティティを表します（例: 論文、著者）。
+- **リレーションシップ (Relationship)**: ノードを接続します（例: 「引用した」、「執筆した」）。
+- **プロパティ (Property)**: ノードやリレーションシップに追加情報を提供するキーと値のペア。
+
+以下は、次のクエリによって生成されたグラフの可視化例です:
+```cypher
+MATCH p = (a:Author)-[:AUTHORED]->(w:Work)
+WHERE a.name = "John" AND w.title = "My Paper"
+RETURN p
+```
+
+![著者 John と論文 My Paper の関係を示すグラフ](https://github.com/koyonkym/paper-chain-explorer/blob/main/docs/images/neo4j-author-work-graph.png)
+
+このグラフでは:
+- **`Author` ラベルの付いたノード**が「John」を表し、**`Work` ラベルの付いたノード**が「My Paper」というタイトルの論文を表します。ノードには、著者名や論文タイトルなどのプロパティがあります。
+- **`AUTHORED` リレーションシップ**は、`Author` ノードを `Work` ノードに接続しており、「John」が「My Paper」を執筆したことを示します。リレーションシップには、著者の役割や執筆日などのプロパティを含めることもできます。
+- 出版年や DOI などのプロパティを追加することで、グラフをより豊かにし、詳細なクエリを実行できるようにすることができます。
+
+この例は、Neo4j がエンティティとその関係を直感的で視覚的、かつクエリ可能な形式で表現する方法を示しています。
+
+以下は、本プロジェクトに含まれるセットアップスクリプトで作成されるグラフの一部の可視化例です:
+
+![セットアップスクリプトによって作成されたグラフの一部](https://github.com/koyonkym/paper-chain-explorer/blob/main/docs/images/neo4j-database-partial-graph.png)
+
+このグラフは、データモデルのより包括的なビューを表しています。以下を含みます:
+- **著者 (Authors)**、**論文 (Works)**、および**研究機関 (Institutions)**などの他のエンティティ。
+- `AUTHORED`、`REFERENCED`、`AFFILIATED_WITH` などの複数のリレーションシップ。
+
+この部分的なグラフを調べることで、学術関係の複雑なネットワークをデータベースがどのように捕捉し、引用チェーンや共著ネットワークなどの洞察を得るための高度なクエリを可能にするかがわかります。
